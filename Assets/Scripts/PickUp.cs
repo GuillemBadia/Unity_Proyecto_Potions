@@ -3,21 +3,36 @@ using UnityEngine.InputSystem;
 
 public class PickUp : MonoBehaviour
 {
+    InputSystem_Actions inputs;
+
     public float distance = 3f;
     public LayerMask Pickup;
 
     public Inventory inventario;
 
+    public GameObject ManoRecojer;
+
+    private void Start()
+    {
+        inputs = new InputSystem_Actions();
+        inputs.Enable();
+
+        ManoRecojer.SetActive(false);
+    }
+
     void Update()
     {
+        
+
         RaycastHit hit;
 
         Debug.DrawRay(transform.position, transform.forward * distance, Color.red);
 
-        if (Mouse.current != null &&
-            Mouse.current.leftButton.wasPressedThisFrame)
+
+        if (Physics.Raycast(transform.position, transform.forward, out hit, distance, Pickup, QueryTriggerInteraction.Collide))
         {
-            if (Physics.Raycast(transform.position, transform.forward, out hit, distance, Pickup, QueryTriggerInteraction.Collide))
+            ManoRecojer.SetActive(true);
+            if (inputs.Player.Interact.triggered)
             {
                 Debug.Log("Has recojido un " + hit.collider.name);
 
@@ -28,6 +43,10 @@ public class PickUp : MonoBehaviour
                     ingrediente.Recoger(inventario);
                 }
             }
+        }
+        else
+        {
+            ManoRecojer.SetActive(false);
         }
     }
 }

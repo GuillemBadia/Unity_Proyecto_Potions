@@ -57,7 +57,7 @@ public class FPSMovement : MonoBehaviour
 
         if (!Grounded)
         {
-            multiplicadorVelocidad *= 0.5f;
+            multiplicadorVelocidad *= 0.75f;
         }
 
 

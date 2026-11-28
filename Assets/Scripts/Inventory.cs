@@ -1,14 +1,15 @@
 using UnityEngine;
+using System;
 using static IngredientesTipos;
 
 public class Inventory : MonoBehaviour
 {
-    // Cantidad de cada ingrediente
-    public int BayBolete = 0;
-    public int InkCap = 0;
-    public int FlyAgaric = 0;
 
-    // Añadir ingredientes
+    public int BayBolete;
+    public int InkyCap;
+    public int FlyAgaric;
+
+    public event Action OnInventoryChanged;
     public void AddIngredient(IngredientType tipo)
     {
         switch (tipo)
@@ -22,13 +23,13 @@ public class Inventory : MonoBehaviour
                 BayBolete++;
                 break;
 
-            case IngredientType.InkCap:
-                InkCap++;
+            case IngredientType.InkyCap:
+                InkyCap++;
                 break;
 
-            case IngredientType.InkCap_Group:
-                InkCap++;
-                InkCap++;
+            case IngredientType.InkyCap_Group:
+                InkyCap++;
+                InkyCap++;
                 break;
 
             case IngredientType.FlyAgaric:
@@ -40,6 +41,8 @@ public class Inventory : MonoBehaviour
                 FlyAgaric++;
                 break;
         }
+
+        OnInventoryChanged?.Invoke();
     }
 
     // Consultar cantidades
@@ -50,8 +53,8 @@ public class Inventory : MonoBehaviour
             case IngredientType.BayBolete:
                 return BayBolete;
 
-            case IngredientType.InkCap:
-                return InkCap;
+            case IngredientType.InkyCap:
+                return InkyCap;
 
             case IngredientType.FlyAgaric:
                 return FlyAgaric;

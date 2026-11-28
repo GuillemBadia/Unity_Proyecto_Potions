@@ -7,8 +7,8 @@ public class IngredientesTipos : MonoBehaviour
         BayBolete,
         BayBolete_Group,
 
-        InkCap,
-        InkCap_Group,
+        InkyCap,
+        InkyCap_Group,
 
         FlyAgaric,
         FlyAgaric_Group
