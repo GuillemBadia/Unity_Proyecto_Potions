@@ -7,10 +7,13 @@ public class PickUp : MonoBehaviour
 
     public float distance = 3f;
     public LayerMask Pickup;
+    public LayerMask Caldero;
 
     public Inventory inventario;
+    public Cook Cook;
 
     public GameObject ManoRecojer;
+    public GameObject Pocion;
 
     private void Start()
     {
@@ -18,6 +21,7 @@ public class PickUp : MonoBehaviour
         inputs.Enable();
 
         ManoRecojer.SetActive(false);
+        Pocion.SetActive(false);
     }
 
     void Update()
@@ -28,6 +32,17 @@ public class PickUp : MonoBehaviour
 
         Debug.DrawRay(transform.position, transform.forward * distance, Color.red);
 
+
+        if (Physics.Raycast(transform.position, transform.forward, out hit, distance, Caldero, QueryTriggerInteraction.Collide))
+        {
+            Pocion.SetActive(true);
+            if (inputs.Player.Interact.triggered)
+            {
+                Debug.Log("Let him cook");
+                Cook.Cooking();
+            }
+        }
+        else Pocion.SetActive(false);
 
         if (Physics.Raycast(transform.position, transform.forward, out hit, distance, Pickup, QueryTriggerInteraction.Collide))
         {
@@ -44,9 +59,9 @@ public class PickUp : MonoBehaviour
                 }
             }
         }
-        else
-        {
-            ManoRecojer.SetActive(false);
-        }
+        else ManoRecojer.SetActive(false);
+
+
+
     }
 }

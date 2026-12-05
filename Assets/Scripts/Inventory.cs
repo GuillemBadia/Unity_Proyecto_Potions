@@ -1,6 +1,8 @@
 using UnityEngine;
 using System;
+using System.Collections;
 using static IngredientesTipos;
+using Unity.VisualScripting;
 
 public class Inventory : MonoBehaviour
 {
@@ -9,13 +11,27 @@ public class Inventory : MonoBehaviour
     public int InkyCap;
     public int FlyAgaric;
 
+    public GameObject Warning;
+    private Coroutine mensajeCoroutine;
+
     public event Action OnInventoryChanged;
     public void AddIngredient(IngredientType tipo)
     {
         switch (tipo)
         {
             case IngredientType.BayBolete:
-                BayBolete++;
+                if (BayBolete >= 10)
+                {
+                    Warning.SetActive(true);
+
+                    mensajeCoroutine = StartCoroutine(OcultarMensaje());
+                    
+                }
+                else
+                {
+                    BayBolete++;
+                }
+                   
                 break;
 
             case IngredientType.BayBolete_Group:
@@ -62,5 +78,14 @@ public class Inventory : MonoBehaviour
             default:
                 return 0;
         }
+    }
+
+    IEnumerator OcultarMensaje()
+    {
+        yield return new WaitForSeconds(3);
+
+        Warning.SetActive(false);
+
+        mensajeCoroutine = null;
     }
 }
