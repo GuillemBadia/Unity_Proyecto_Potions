@@ -1,0 +1,111 @@
+using UnityEngine;
+using System;
+using System.Collections;
+using static IngredientesTipos;
+using Unity.VisualScripting;
+
+public class InventarioPociones : MonoBehaviour
+{
+
+    public int SpeedPot;
+    public int JumpPot;
+    public int FireballPot;
+
+    public Inventory Ingredientes;
+
+    public GameObject Warning;
+    private Coroutine mensajeCoroutine;
+
+    public event Action OnInventoryChanged;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
+
+    public void CrearPocionSpeed()
+    {
+        AddPocion(PocionesType.Speed);
+    }
+
+    public void CrearPocionJump()
+    {
+        AddPocion(PocionesType.jump);
+    }
+
+    public void CrearPocionFireball()
+    {
+        AddPocion(PocionesType.Fireball);
+    }
+
+    public void AddPocion(PocionesType tipo)
+    {
+        switch (tipo)
+        {
+            case PocionesType.Speed:
+                if (Ingredientes.BayBolete < 1 || Ingredientes.InkyCap < 1)
+                {
+                    Warning.SetActive(true);
+                    mensajeCoroutine = StartCoroutine(OcultarMensaje());
+                }
+                else
+                {
+                    SpeedPot++;
+                }
+                break;
+
+            case PocionesType.jump:
+                if (Ingredientes.BayBolete < 1 || Ingredientes.FlyAgaric < 1)
+                {
+                    Warning.SetActive(true);
+                    mensajeCoroutine = StartCoroutine(OcultarMensaje());
+                }
+                else
+                {
+                    JumpPot++;
+                }
+                break;
+
+            case PocionesType.Fireball:
+                if (Ingredientes.FlyAgaric < 1 || Ingredientes.InkyCap < 1)
+                {
+                    Warning.SetActive(true);
+                    mensajeCoroutine = StartCoroutine(OcultarMensaje());
+                }
+                else
+                {
+                    FireballPot++;
+                }
+                break;
+        }
+        OnInventoryChanged?.Invoke();
+    }
+
+    public int GetPocionesCount(PocionesType tipo)
+    {
+        switch (tipo)
+        {
+            case PocionesType.Speed:
+                return SpeedPot;
+
+            case PocionesType.jump:
+                return JumpPot;
+
+            case PocionesType.Fireball:
+                return FireballPot;
+
+            default:
+                return 0;
+        }
+    }
+
+    IEnumerator OcultarMensaje()
+    {
+        yield return new WaitForSeconds(3);
+
+        Warning.SetActive(false);
+
+        mensajeCoroutine = null;
+    }
+}

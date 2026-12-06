@@ -35,26 +35,78 @@ public class Inventory : MonoBehaviour
                 break;
 
             case IngredientType.BayBolete_Group:
-                BayBolete++;
-                BayBolete++;
+                if (BayBolete >= 10)
+                {
+                    Warning.SetActive(true);
+
+                    mensajeCoroutine = StartCoroutine(OcultarMensaje());
+
+                }
+                else
+                {
+                    BayBolete++;
+                    BayBolete++;
+                }
                 break;
 
             case IngredientType.InkyCap:
-                InkyCap++;
+                if (InkyCap >= 10)
+                {
+                    Warning.SetActive(true);
+
+                    mensajeCoroutine = StartCoroutine(OcultarMensaje());
+
+                }
+                else
+                {
+                    InkyCap++;
+                }
+                
                 break;
 
             case IngredientType.InkyCap_Group:
-                InkyCap++;
-                InkyCap++;
+                if (InkyCap >= 10)
+                {
+                    Warning.SetActive(true);
+
+                    mensajeCoroutine = StartCoroutine(OcultarMensaje());
+
+                }
+                else
+                {
+                    InkyCap++;
+                    InkyCap++;
+                }
                 break;
 
             case IngredientType.FlyAgaric:
-                FlyAgaric++;
+                if (FlyAgaric >= 10)
+                {
+                    Warning.SetActive(true);
+
+                    mensajeCoroutine = StartCoroutine(OcultarMensaje());
+
+                }
+                else
+                {
+                    FlyAgaric++;
+                }
+
                 break;
 
             case IngredientType.FlyAgaric_Group:
-                FlyAgaric++;
-                FlyAgaric++;
+                if (FlyAgaric >= 10)
+                {
+                    Warning.SetActive(true);
+
+                    mensajeCoroutine = StartCoroutine(OcultarMensaje());
+
+                }
+                else
+                {
+                    FlyAgaric++;
+                    FlyAgaric++;
+                }
                 break;
         }
 

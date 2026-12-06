@@ -5,27 +5,26 @@ using static IngredientesTipos;
 public class InventoryUI : MonoBehaviour
 {
     public Inventory inventario;
+    public InventarioPociones inventarioPociones;
 
     public TMP_Text bayBoleteText;
     public TMP_Text flyAgaricText;
     public TMP_Text inkyCapText;
 
+    public TMP_Text PocionSpeed;
+    public TMP_Text PocionJump;
+    public TMP_Text PocionMolotov;
+
     void Start()
     {
-        if (inventario == null)
-        {
-            Debug.LogError("No se ha asignado el inventario");
-            return;
-        }
-
-        // Escuchar cambios en el inventario
         inventario.OnInventoryChanged += ActualizarUI;
+        inventarioPociones.OnInventoryChanged += ActualizarUIpociones;
 
-        // Mostrar cantidades iniciales
         ActualizarUI();
+        ActualizarUIpociones();
     }
 
-    void ActualizarUI()
+    public void ActualizarUI()
     {
         bayBoleteText.text = "Bay Bolete: " +
             inventario.GetIngredientCount(IngredientType.BayBolete);
@@ -37,11 +36,15 @@ public class InventoryUI : MonoBehaviour
             inventario.GetIngredientCount(IngredientType.InkyCap);
     }
 
-    void OnDestroy()
+    public void ActualizarUIpociones()
     {
-        if (inventario != null)
-        {
-            inventario.OnInventoryChanged -= ActualizarUI;
-        }
+        PocionSpeed.text = "x" +
+            inventarioPociones.GetPocionesCount(PocionesType.Speed);
+
+        PocionJump.text = "x" +
+            inventarioPociones.GetPocionesCount(PocionesType.jump);
+
+        PocionMolotov.text = "x" +
+            inventarioPociones.GetPocionesCount(PocionesType.Fireball);
     }
 }

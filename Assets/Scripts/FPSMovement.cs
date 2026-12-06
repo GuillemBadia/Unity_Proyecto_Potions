@@ -7,9 +7,9 @@ public class FPSMovement : MonoBehaviour
     InputSystem_Actions inputs;
     Rigidbody rb;
 
-    public float speed = 1;
+    public float speed;
 
-    public Vector3 direction;
+    private Vector3 direction;
     public float distance;
 
     public float fuerzaSalto = 7f;
@@ -55,10 +55,6 @@ public class FPSMovement : MonoBehaviour
             multiplicadorVelocidad = 1f;
         }
 
-        if (!Grounded)
-        {
-            multiplicadorVelocidad *= 0.75f;
-        }
 
 
         if (Grounded && dirLocal.z > 0 && Keyboard.current != null &&

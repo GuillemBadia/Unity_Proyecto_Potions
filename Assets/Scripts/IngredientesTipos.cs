@@ -13,4 +13,11 @@ public class IngredientesTipos : MonoBehaviour
         FlyAgaric,
         FlyAgaric_Group
     }
+
+    public enum PocionesType
+    {
+        Speed,
+        jump,
+        Fireball
+    }
 }
