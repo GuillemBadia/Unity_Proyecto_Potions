@@ -16,12 +16,15 @@ public class InventarioPociones : MonoBehaviour
     public GameObject Warning;
     private Coroutine mensajeCoroutine;
 
+    private InventoryUI InvetarioUi;
+    public Canvas UI;
+
     public event Action OnInventoryChanged;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        InvetarioUi = UI.GetComponent<InventoryUI>();
     }
 
     public void CrearPocionSpeed()
@@ -52,6 +55,9 @@ public class InventarioPociones : MonoBehaviour
                 else
                 {
                     SpeedPot++;
+                    Ingredientes.BayBolete--;
+                    Ingredientes.InkyCap--;
+                    InvetarioUi.ActualizarUI();
                 }
                 break;
 
@@ -64,6 +70,9 @@ public class InventarioPociones : MonoBehaviour
                 else
                 {
                     JumpPot++;
+                    Ingredientes.FlyAgaric--;
+                    Ingredientes.BayBolete--;
+                    InvetarioUi.ActualizarUI();
                 }
                 break;
 
@@ -76,6 +85,9 @@ public class InventarioPociones : MonoBehaviour
                 else
                 {
                     FireballPot++;
+                    Ingredientes.FlyAgaric--;
+                    Ingredientes.InkyCap--;
+                    InvetarioUi.ActualizarUI();
                 }
                 break;
         }

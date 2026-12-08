@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6504965725373996932}
   - component: {fileID: 7920033259454271521}
   - component: {fileID: 5336038782944535787}
+  - component: {fileID: 5390893200075587547}
   m_Layer: 0
   m_Name: Potion_1
   m_TagString: Untagged
@@ -90,3 +91,18 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &5390893200075587547
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5840490800465724734}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c622860f2bc6d04b8f67cfa8502b56d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpeedPot
+  Player: {fileID: 0}
+  Pociones: {fileID: 0}
+  InventarioUI: {fileID: 0}

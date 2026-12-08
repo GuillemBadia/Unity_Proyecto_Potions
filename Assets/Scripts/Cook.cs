@@ -7,7 +7,6 @@ public class Cook : MonoBehaviour
 {
     public GameObject Player;
     public GameObject Camera;
-    public Inventory inventario;
     public GameObject CookingMenu;
 
     public GameObject SelectMarcador;
@@ -17,6 +16,7 @@ public class Cook : MonoBehaviour
     private CamaraHorizontal CameraH;
     private RectTransform Select;
     private RectTransform BotonMarcado;
+    private Inventory inventario;
 
     public Button[] botones;
 
@@ -30,6 +30,7 @@ public class Cook : MonoBehaviour
         CameraV = Camera.GetComponent<CamaraVertical>();
         CameraH = Player.GetComponent<CamaraHorizontal>();
         Select = SelectMarcador.GetComponent<RectTransform>();
+        inventario = Camera.GetComponent<Inventory>();
 
         CookingMenu.SetActive(false);
     }
@@ -84,11 +85,10 @@ public class Cook : MonoBehaviour
     {
         botonSeleccionado += direccion;
 
-        // Pasar del último al primero
+
         if (botonSeleccionado >= botones.Length)
             botonSeleccionado = 0;
 
-        // Pasar del primero al último
         if (botonSeleccionado < 0)
             botonSeleccionado = botones.Length - 1;
 

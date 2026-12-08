@@ -9,8 +9,10 @@ public class jumpPot : MonoBehaviour
 {
 
     public GameObject Player;
+    public GameObject Camara;
+    public Canvas Canva;
 
-    public InventarioPociones Pociones;
+    private InventarioPociones Pociones;
 
     private FPSMovement PlayerMovement;
     InputSystem_Actions inputs;
@@ -23,6 +25,8 @@ public class jumpPot : MonoBehaviour
     void Start()
     {
         PlayerMovement = Player.GetComponent<FPSMovement>();
+        InventarioUI = Canva.GetComponent<InventoryUI>();
+        Pociones = Camara.GetComponent<InventarioPociones>();
         inputs = new InputSystem_Actions();
         inputs.Enable();
     }
@@ -36,8 +40,9 @@ public class jumpPot : MonoBehaviour
             {
                 PlayerMovement.fuerzaSalto += 4;
                 Pociones.JumpPot--;
-                InventarioUI.ActualizarUIpociones();
+
                 TempPocion = StartCoroutine(AcabarPocion());
+
             }
         }
     }

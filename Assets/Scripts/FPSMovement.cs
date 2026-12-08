@@ -27,6 +27,9 @@ public class FPSMovement : MonoBehaviour
 
     void Update()
     {
+        if (transform.position.y < 0) { transform.position = new Vector3(320, 15, 30); }
+
+
         Vector2 movimientoInput = inputs.Player.Move.ReadValue<Vector2>();
         Vector3 dir = new Vector3(movimientoInput.x, 0, movimientoInput.y);
         dir = Vector3.ClampMagnitude(dir, 1f);

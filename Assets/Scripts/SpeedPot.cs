@@ -9,8 +9,10 @@ public class SpeedPot : MonoBehaviour
 {
 
     public GameObject Player;
+    public GameObject Camara;
+    public Canvas Canva;
 
-    public InventarioPociones Pociones;
+    private InventarioPociones Pociones;
 
     private FPSMovement PlayerMovement;
     InputSystem_Actions inputs;
@@ -23,6 +25,8 @@ public class SpeedPot : MonoBehaviour
     void Start()
     {
         PlayerMovement = Player.GetComponent<FPSMovement>();
+        InventarioUI = Canva.GetComponent<InventoryUI>();
+        Pociones = Camara.GetComponent<InventarioPociones>();
         inputs = new InputSystem_Actions();
         inputs.Enable();
     }
@@ -35,8 +39,10 @@ public class SpeedPot : MonoBehaviour
             {
                 PlayerMovement.speed += 3;
                 Pociones.SpeedPot--;
-                InventarioUI.ActualizarUIpociones();
+
                 TempPocion = StartCoroutine(AcabarPocion());
+
+
             }
         }
     }
