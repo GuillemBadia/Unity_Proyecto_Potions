@@ -8,12 +8,15 @@ public class PickUp : MonoBehaviour
     public float distance = 3f;
     public LayerMask Pickup;
     public LayerMask Caldero;
+    public LayerMask Shop;
 
     public Inventory inventario;
     public Cook Cook;
 
     public GameObject ManoRecojer;
     public GameObject Pocion;
+
+    public GameObject Judio;
 
     private void Start()
     {
@@ -22,16 +25,14 @@ public class PickUp : MonoBehaviour
 
         ManoRecojer.SetActive(false);
         Pocion.SetActive(false);
+        Judio.SetActive(false);
     }
 
     void Update()
     {
-        
-
         RaycastHit hit;
 
         Debug.DrawRay(transform.position, transform.forward * distance, Color.red);
-
 
         if (Physics.Raycast(transform.position, transform.forward, out hit, distance, Caldero, QueryTriggerInteraction.Collide))
         {
@@ -49,7 +50,7 @@ public class PickUp : MonoBehaviour
             ManoRecojer.SetActive(true);
             if (inputs.Player.Interact.triggered)
             {
-                Debug.Log("Has recojido un " + hit.collider.name);
+                
 
                 Ingredientes ingrediente = hit.collider.GetComponent<Ingredientes>();
 
@@ -61,7 +62,21 @@ public class PickUp : MonoBehaviour
         }
         else ManoRecojer.SetActive(false);
 
+        if (Physics.Raycast(transform.position, transform.forward, out hit, distance, Shop, QueryTriggerInteraction.Collide))
+        {
+            Judio.SetActive(true);
+            if (inputs.Player.Interact.triggered)
+            {
+                
 
+                Ingredientes ingrediente = hit.collider.GetComponent<Ingredientes>();
 
+                if (ingrediente != null)
+                {
+                    ingrediente.Recoger(inventario);
+                }
+            }
+        }
+        else Judio.SetActive(false);
     }
 }
