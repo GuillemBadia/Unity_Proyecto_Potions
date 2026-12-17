@@ -53,6 +53,9 @@ public class FireballPot : MonoBehaviour
     {
         haExplotado = true;
 
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.SonidoExplosion();
+
         if (explosionPrefab != null)
         {
             GameObject explosion = Instantiate(explosionPrefab, transform.position,Quaternion.identity);

@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -23,8 +22,7 @@ public class CamaraHorizontal : MonoBehaviour
 
         if (Time.timeScale == 0f) return;
 
-        rotacionPendiente +=
-            Mouse.current.delta.ReadValue().x * rotationSpeed;
+        rotacionPendiente += Mouse.current.delta.ReadValue().x * rotationSpeed;
     }
 
     private void FixedUpdate()
@@ -33,8 +31,7 @@ public class CamaraHorizontal : MonoBehaviour
 
         if (Mathf.Abs(rotacionPendiente) < 0.0001f) return;
 
-        Quaternion nuevaRotacion =
-            rb.rotation * Quaternion.Euler(0f, rotacionPendiente, 0f);
+        Quaternion nuevaRotacion = rb.rotation * Quaternion.Euler(0f, rotacionPendiente, 0f);
 
         rb.MoveRotation(nuevaRotacion);
 

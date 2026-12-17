@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -38,18 +37,15 @@ public class GameManager : MonoBehaviour
                 Jugar();
         }
 
-        // Si no está pausado, no navegar por el menú
         if (!Pausa) return;
 
-        // Navegación
-        if (Keyboard.current.wKey.wasPressedThisFrame ||
-            Keyboard.current.upArrowKey.wasPressedThisFrame)
+
+        if (Keyboard.current.wKey.wasPressedThisFrame || Keyboard.current.upArrowKey.wasPressedThisFrame)
         {
             CambiarSeleccion(-1);
         }
 
-        if (Keyboard.current.sKey.wasPressedThisFrame ||
-            Keyboard.current.downArrowKey.wasPressedThisFrame)
+        if (Keyboard.current.sKey.wasPressedThisFrame || Keyboard.current.downArrowKey.wasPressedThisFrame)
         {
             CambiarSeleccion(1);
         }
@@ -80,20 +76,16 @@ public class GameManager : MonoBehaviour
     {
         seleccionActual += direccion;
 
-        if (seleccionActual >= botones.Length)
-            seleccionActual = 0;
+        if (seleccionActual >= botones.Length) seleccionActual = 0;
 
-        if (seleccionActual < 0)
-            seleccionActual = botones.Length - 1;
+        if (seleccionActual < 0) seleccionActual = botones.Length - 1;
 
         SeleccionarBoton();
     }
 
     private void SeleccionarBoton()
     {
-        EventSystem.current.SetSelectedGameObject(
-            botones[seleccionActual].gameObject
-        );
+        EventSystem.current.SetSelectedGameObject(botones[seleccionActual].gameObject);
     }
 
     public void Jugar()

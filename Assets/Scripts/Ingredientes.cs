@@ -12,6 +12,9 @@ public class Ingredientes : MonoBehaviour
             inventario.AddIngredient(tipoIngrediente);
 
             Destroy(gameObject);
+
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.SonidoRecolectar();
         }
     }
 }

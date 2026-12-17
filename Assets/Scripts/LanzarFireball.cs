@@ -34,8 +34,11 @@ public class LanzarFireball : MonoBehaviour
     {
         if (inventario.FireballPot <= 0)
             return;
-        if (!inventario.ConsumirPocion(PocionesType.Fireball))
-            return;
+
+        if (!inventario.ConsumirPocion(PocionesType.Fireball)) return;
+
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.SonidoBeber();
 
         GameObject proyectil = Instantiate(proyectilPrefab, puntoLanzamiento.position, puntoLanzamiento.rotation);
 

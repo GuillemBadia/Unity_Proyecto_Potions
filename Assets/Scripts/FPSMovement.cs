@@ -68,6 +68,12 @@ public class FPSMovement : MonoBehaviour
             quiereSaltar = true;
 
         ActualizarAnimacion();
+
+        if (AudioManager.Instance != null)
+        {
+            bool caminando = Grounded && movimientoInput.magnitude > 0.1f;
+            AudioManager.Instance.ActualizarPasos(caminando);
+        }
     }
 
     private void FixedUpdate()
@@ -219,6 +225,9 @@ public class FPSMovement : MonoBehaviour
         rb.linearVelocity = velocidadActual;
 
         rb.AddForce(Vector3.up * fuerzaSalto, ForceMode.Impulse);
+
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.SonidoSalto();
     }
     private void ActualizarAnimacion()
     {

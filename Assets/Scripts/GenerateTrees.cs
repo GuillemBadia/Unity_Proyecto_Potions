@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using System.Collections.Generic;
 
@@ -7,15 +6,14 @@ public class GenerateTree : MonoBehaviour
 
     public Terrain terreno;
 
-
     public GameObject[] prefabsArboles;
 
-
+    [Header("Posiciones")]
     public int cantidadArboles = 200;
     public float distanciaMinima = 5f;
     public int intentosPorArbol = 30;
 
-
+    [Header("Tamaño")]
     public float escalaMinima = 0.8f;
     public float escalaMaxima = 1.3f;
 
@@ -65,25 +63,21 @@ public class GenerateTree : MonoBehaviour
 
             if (!posicionEncontrada)
             {
-                Debug.LogWarning("No se encontro espacio para mas arboles.");
                 break;
             }
         }
-
-        Debug.Log("Arboles generados: " + generados);
     }
 
     private Vector3 ObtenerPosicionAleatoria()
     {
         Vector3 posicionTerreno = terreno.transform.position;
         Vector3 tamanoTerreno = terreno.terrainData.size;
-
         float x = Random.Range(0f, tamanoTerreno.x);
         float z = Random.Range(0f, tamanoTerreno.z);
 
         Vector3 posicion = new Vector3(posicionTerreno.x + x, 0f, posicionTerreno.z + z);
-
         posicion.y = terreno.SampleHeight(posicion) + posicionTerreno.y;
+
 
         return posicion;
     }
@@ -92,28 +86,22 @@ public class GenerateTree : MonoBehaviour
     {
         foreach (Vector3 ocupada in posicionesOcupadas)
         {
-            if (EstaEnZonaProhibida(posicion))
-                return false;
+            if (EstaEnZonaProhibida(posicion)) return false;
 
             float distancia = Vector2.Distance( new Vector2(posicion.x, posicion.z), new Vector2(ocupada.x, ocupada.z));
 
-            if (distancia < distanciaMinima)
-                return false;
+            if (distancia < distanciaMinima) return false;
         }
-
         return true;
     }
 
     private void CrearArbol(Vector3 posicion)
     {
         int indice = Random.Range(0, prefabsArboles.Length);
-
         GameObject prefab = prefabsArboles[indice];
-
         float escala = Random.Range(escalaMinima, escalaMaxima);
 
         Quaternion rotacion = Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
-
         GameObject arbol = Instantiate(prefab,posicion,rotacion,contenedor);
 
         arbol.transform.localScale = prefab.transform.localScale * escala;

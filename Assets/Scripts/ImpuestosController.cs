@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
@@ -57,7 +56,6 @@ public class ImpuestosController : MonoBehaviour
                 yield break;
             }
 
-            // Si se pagó, aparece el siguiente pedido.
             cuotaPagada = false;
             GenerarCuota();
         }
@@ -162,7 +160,7 @@ public class ImpuestosController : MonoBehaviour
 
         // Mostrar que ya está pagada.
         TituloCuota.text = "¡Cuota pagada!";
-        TextoCuota.text = "Has pagado los impuestos.\nPreparate para el siguiente pedido.";
+
     }
 
     private void PerderPartida()

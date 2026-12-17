@@ -1,59 +1,84 @@
-using System;
+
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.Windows;
 using static IngredientesTipos;
 
 public class SpeedPot : MonoBehaviour
 {
-
     public GameObject Player;
     public GameObject Camara;
-    public Canvas Canva;
 
     private InventarioPociones Pociones;
-
     private FPSMovement PlayerMovement;
-    InputSystem_Actions inputs;
-
-    public InventoryUI InventarioUI;
+    private InputSystem_Actions inputs;
 
     private Coroutine TempPocion;
 
+    [Header("Configuracion")]
+    public float aumentoVelocidad = 3f;
+    public float duracion = 25f;
+    public int maxStack = 10;
+
+    private int stacks = 0;
+    private float velocidadBase = 5f;
 
     void Start()
     {
         PlayerMovement = Player.GetComponent<FPSMovement>();
-        InventarioUI = Canva.GetComponent<InventoryUI>();
         Pociones = Camara.GetComponent<InventarioPociones>();
+
+        velocidadBase = PlayerMovement.speed;
+
         inputs = new InputSystem_Actions();
         inputs.Enable();
     }
 
-
     void Update()
     {
-        if (inputs.Player.Attack.WasPressedThisFrame()) {
-            if (Pociones.SpeedPot > 0)
-            {
-                PlayerMovement.speed += 3;
-                Pociones.ConsumirPocion(PocionesType.Speed);
-
-                TempPocion = StartCoroutine(AcabarPocion());
-
-
-            }
+        if (inputs.Player.Attack.WasPressedThisFrame())
+        {
+            BeberPocion();
         }
+    }
+
+    private void BeberPocion()
+    {
+        if (Pociones == null || stacks >= maxStack)
+            return;
+
+        if (!Pociones.ConsumirPocion(PocionesType.Speed))
+            return;
+
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.SonidoBeber();
+
+        stacks++;
+
+        PlayerMovement.speed = velocidadBase + (aumentoVelocidad * stacks);
+
+        // Reiniciar temporizador.
+        if (TempPocion != null)
+            StopCoroutine(TempPocion);
+
+        TempPocion = StartCoroutine(AcabarPocion());
     }
 
     IEnumerator AcabarPocion()
     {
-        yield return new WaitForSeconds(15);
+        yield return new WaitForSeconds(duracion);
 
-        PlayerMovement.speed = 5;
+        stacks = 0;
+        PlayerMovement.speed = velocidadBase;
 
         TempPocion = null;
+    }
+
+    private void OnDestroy()
+    {
+        if (inputs != null)
+        {
+            inputs.Disable();
+            inputs.Dispose();
+        }
     }
 }

@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -14,8 +13,7 @@ public class CamaraVertical : MonoBehaviour
     {
         rotacion = transform.localEulerAngles.x;
 
-        if (rotacion > 180f)
-            rotacion -= 360f;
+        if (rotacion > 180f) rotacion -= 360f;
     }
 
     private void Update()
@@ -28,16 +26,8 @@ public class CamaraVertical : MonoBehaviour
 
         rotacion -= Mouse.current.delta.ReadValue().y * rotationSpeed;
 
-        rotacion = Mathf.Clamp(
-            rotacion,
-            limiteAbajo,
-            limiteArriba
-        );
+        rotacion = Mathf.Clamp(rotacion, limiteAbajo, limiteArriba);
 
-        transform.localRotation = Quaternion.Euler(
-            rotacion,
-            0f,
-            0f
-        );
+        transform.localRotation = Quaternion.Euler(rotacion, 0f, 0f);
     }
 }
