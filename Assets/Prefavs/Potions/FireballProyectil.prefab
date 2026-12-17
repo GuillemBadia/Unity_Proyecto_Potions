@@ -110,7 +110,7 @@ MonoBehaviour:
   velocidad: 12
   fuerzaVertical: 3
   explosionPrefab: {fileID: 5070847724672536380, guid: c830055aa6c024a42b77b682f789fed6, type: 3}
-  girarEnVuelo: 0
+  girarEnVuelo: 1
   velocidadRotacion: 500
 --- !u!54 &-5565250277032841334
 Rigidbody:

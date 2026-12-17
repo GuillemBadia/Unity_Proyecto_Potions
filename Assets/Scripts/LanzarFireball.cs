@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Windows;
+using static IngredientesTipos;
 
 public class LanzarFireball : MonoBehaviour
 {
@@ -33,6 +34,8 @@ public class LanzarFireball : MonoBehaviour
     {
         if (inventario.FireballPot <= 0)
             return;
+        if (!inventario.ConsumirPocion(PocionesType.Fireball))
+            return;
 
         GameObject proyectil = Instantiate(proyectilPrefab, puntoLanzamiento.position, puntoLanzamiento.rotation);
 
@@ -43,7 +46,7 @@ public class LanzarFireball : MonoBehaviour
             fireball.Lanzar(-puntoLanzamiento.up);
         }
 
-        inventario.FireballPot--;
+
 
 
         if (inventario.FireballPot <= 0)

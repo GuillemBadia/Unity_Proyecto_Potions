@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,28 +10,34 @@ public class CamaraVertical : MonoBehaviour
     public float limiteArriba = 80f;
     public float limiteAbajo = -80f;
 
-
-    void Start()
+    private void Start()
     {
-        Cursor.visible = false;
-        Cursor.lockState = CursorLockMode.Locked;
-
         rotacion = transform.localEulerAngles.x;
 
         if (rotacion > 180f)
-        {
             rotacion -= 360f;
-        }
     }
 
-    void Update()
+    private void Update()
     {
-        rotacion -= Mouse.current.delta.value.y * rotationSpeed;
+        if (Mouse.current == null) return;
 
-        rotacion = Mathf.Clamp(rotacion, limiteAbajo, limiteArriba);
+        if (Cursor.lockState != CursorLockMode.Locked) return;
 
-        Vector3 rotacionActual = transform.localRotation.eulerAngles;
+        if (Time.timeScale == 0f) return;
 
-        transform.localRotation = Quaternion.Euler(rotacion, rotacionActual.y, rotacionActual.z);
+        rotacion -= Mouse.current.delta.ReadValue().y * rotationSpeed;
+
+        rotacion = Mathf.Clamp(
+            rotacion,
+            limiteAbajo,
+            limiteArriba
+        );
+
+        transform.localRotation = Quaternion.Euler(
+            rotacion,
+            0f,
+            0f
+        );
     }
 }

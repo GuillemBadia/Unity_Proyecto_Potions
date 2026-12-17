@@ -120,4 +120,32 @@ public class InventarioPociones : MonoBehaviour
 
         mensajeCoroutine = null;
     }
+
+    public bool ConsumirPocion(PocionesType tipo)
+    {
+        switch (tipo)
+        {
+            case PocionesType.Speed:
+                if (SpeedPot <= 0) return false;
+                SpeedPot--;
+                break;
+
+            case PocionesType.jump:
+                if (JumpPot <= 0) return false;
+                JumpPot--;
+                break;
+
+            case PocionesType.Fireball:
+                if (FireballPot <= 0) return false;
+                FireballPot--;
+                break;
+
+            default:
+                return false;
+        }
+
+        OnInventoryChanged?.Invoke();
+
+        return true;
+    }
 }

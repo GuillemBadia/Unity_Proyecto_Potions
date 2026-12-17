@@ -4,6 +4,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Windows;
+using static IngredientesTipos;
 
 public class SpeedPot : MonoBehaviour
 {
@@ -38,7 +39,7 @@ public class SpeedPot : MonoBehaviour
             if (Pociones.SpeedPot > 0)
             {
                 PlayerMovement.speed += 3;
-                Pociones.SpeedPot--;
+                Pociones.ConsumirPocion(PocionesType.Speed);
 
                 TempPocion = StartCoroutine(AcabarPocion());
 

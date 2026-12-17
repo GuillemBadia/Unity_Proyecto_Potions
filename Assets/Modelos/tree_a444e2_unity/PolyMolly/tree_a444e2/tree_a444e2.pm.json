@@ -1,0 +1,247 @@
+{
+  "schema": "polymolly.unity/3",
+  "name": "tree_a444e2",
+  "model": "tree_a444e2.fbx",
+  "format": "fbx",
+  "units": "m",
+  "up": "+Y",
+  "front": "+Z",
+  "note": "positions are glTF space (right-handed, +Y up, +Z front); the postprocessor converts to Unity (x → -x)",
+  "displayName": "Tree",
+  "category": "nature",
+  "family": "Trees",
+  "kit": null,
+  "kits": [],
+  "tags": [
+    "forest",
+    "foliage",
+    "nature",
+    "park"
+  ],
+  "description": "A low-poly pine, round, birch, maple or palm tree. Set its height, canopy, lean and season, from autumn colours to winter snow.",
+  "recipeVersion": "0.4.1",
+  "params": {
+    "kind": "pine",
+    "height": 5,
+    "canopyLayers": 4,
+    "canopySize": 1,
+    "trunkLean": 4,
+    "seed": 3,
+    "trunk": "#7b5537",
+    "leaves": "#5ea04a",
+    "leaves2": "#86bf5c",
+    "trunkThickness": 1,
+    "leafiness": 0.5,
+    "roots": true,
+    "season": "summer",
+    "collider": "auto",
+    "pivot": "base",
+    "lod": 0,
+    "budget": "desktop"
+  },
+  "seed": 3,
+  "size_m": {
+    "x": 2.1058,
+    "y": 5.003,
+    "z": 2.2644
+  },
+  "bounds_min": {
+    "x": -1.0397,
+    "y": 0,
+    "z": -1.1243
+  },
+  "bounds_max": {
+    "x": 1.0661,
+    "y": 5.003,
+    "z": 1.1402
+  },
+  "pivot": "ground",
+  "tris": 196,
+  "material": {
+    "name": "pm_palette",
+    "baseMap": "tree_a444e2_palette.png",
+    "emissionMap": "",
+    "metallicRoughnessMap": "",
+    "roughness": 0.85,
+    "metallic": 0,
+    "emissionStrength": 0
+  },
+  "colliders": [
+    {
+      "type": "capsule",
+      "name": "trunk",
+      "center": {
+        "x": 0,
+        "y": 1.253,
+        "z": 0
+      },
+      "size": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "radius": 0.21,
+      "height": 2.5,
+      "axis": "y",
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      }
+    }
+  ],
+  "sockets": [
+    {
+      "name": "canopy",
+      "position": {
+        "x": 0,
+        "y": 2.603,
+        "z": 0
+      }
+    },
+    {
+      "name": "trunk_base",
+      "position": {
+        "x": 0,
+        "y": 0.003,
+        "z": 0
+      }
+    }
+  ],
+  "parts": [],
+  "recipe": "tree",
+  "version": "0.2.1",
+  "hash": "sha256:a444e201d854752db3cc73c89b0cee12b873e3d17221198c08226603cb33d6f5",
+  "receipt": {
+    "schema": "polymolly.receipt/1",
+    "recipe": "tree",
+    "version": "0.2.1",
+    "exporter": "polymolly-export@0.4.0",
+    "name": "Tree",
+    "params": {
+      "kind": "pine",
+      "height": 5,
+      "canopyLayers": 4,
+      "canopySize": 1,
+      "trunkLean": 4,
+      "seed": 3,
+      "trunk": "#7b5537",
+      "leaves": "#5ea04a",
+      "leaves2": "#86bf5c",
+      "trunkThickness": 1,
+      "leafiness": 0.5,
+      "roots": true,
+      "season": "summer",
+      "collider": "auto",
+      "pivot": "base",
+      "lod": 0,
+      "budget": "desktop"
+    },
+    "seed": 3,
+    "hash": "sha256:a444e201d854752db3cc73c89b0cee12b873e3d17221198c08226603cb33d6f5",
+    "tris": 196,
+    "size_m": {
+      "x": 2.1058,
+      "y": 5.003,
+      "z": 2.2644
+    },
+    "bounds_m": {
+      "min": {
+        "x": -1.0397,
+        "y": 0,
+        "z": -1.1243
+      },
+      "max": {
+        "x": 1.0661,
+        "y": 5.003,
+        "z": 1.1402
+      }
+    },
+    "units": "m",
+    "up": "+Y",
+    "front": "+Z",
+    "pivot": "base",
+    "colliders": [
+      {
+        "type": "capsule",
+        "name": "trunk",
+        "center": {
+          "x": 0,
+          "y": 1.253,
+          "z": 0
+        },
+        "radius": 0.21,
+        "height": 2.5,
+        "axis": "y"
+      }
+    ],
+    "sockets": [
+      {
+        "name": "canopy",
+        "position": {
+          "x": 0,
+          "y": 2.603,
+          "z": 0
+        }
+      },
+      {
+        "name": "trunk_base",
+        "position": {
+          "x": 0,
+          "y": 0.003,
+          "z": 0
+        }
+      }
+    ],
+    "parts": [
+      "trunk",
+      "canopy"
+    ],
+    "palette": {
+      "image": "palette",
+      "cell_px": 16,
+      "width": 64,
+      "height": 16,
+      "emissive": null,
+      "orm": null,
+      "swatches": [
+        {
+          "name": "trunk",
+          "slot": "trunk",
+          "hex": "#7b5537",
+          "cell": [
+            0,
+            0
+          ],
+          "roughness": 0.85,
+          "metalness": 0
+        },
+        {
+          "name": "leaves",
+          "slot": "leaves",
+          "hex": "#5ea04a",
+          "cell": [
+            1,
+            0
+          ],
+          "roughness": 0.85,
+          "metalness": 0
+        },
+        {
+          "name": "leaves2",
+          "slot": "leaves2",
+          "hex": "#86bf5c",
+          "cell": [
+            2,
+            0
+          ],
+          "roughness": 0.85,
+          "metalness": 0
+        }
+      ]
+    },
+    "license": "Poly Molly Free License (https://polymolly.dev/license)",
+    "via": "site"
+  }
+}

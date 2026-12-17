@@ -4,6 +4,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Windows;
+using static IngredientesTipos;
 
 public class jumpPot : MonoBehaviour
 {
@@ -39,7 +40,7 @@ public class jumpPot : MonoBehaviour
             if (Pociones.JumpPot > 0)
             {
                 PlayerMovement.fuerzaSalto += 4;
-                Pociones.JumpPot--;
+                Pociones.ConsumirPocion(PocionesType.jump);
 
                 TempPocion = StartCoroutine(AcabarPocion());
 

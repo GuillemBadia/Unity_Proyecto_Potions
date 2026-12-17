@@ -17,6 +17,7 @@ public class PickUp : MonoBehaviour
     public GameObject Pocion;
 
     public GameObject Judio;
+    public ImpuestosController Cuota;
 
     private void Start()
     {
@@ -67,14 +68,9 @@ public class PickUp : MonoBehaviour
             Judio.SetActive(true);
             if (inputs.Player.Interact.triggered)
             {
-                
 
-                Ingredientes ingrediente = hit.collider.GetComponent<Ingredientes>();
 
-                if (ingrediente != null)
-                {
-                    ingrediente.Recoger(inventario);
-                }
+                Cuota.RecogerCuota();
             }
         }
         else Judio.SetActive(false);
